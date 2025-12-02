@@ -1,0 +1,529 @@
+# Euler Angles Visual Vocabulary Taxonomy
+# Three-layer architecture: Intent extraction → Taxonomy mapping → LLM synthesis
+
+domains:
+  aircraft_fixed_wing:
+    description: "Commercial and military fixed-wing aircraft"
+    reference_axes:
+      x: "Nose forward (longitudinal)"
+      y: "Right wing (lateral)"
+      z: "Belly down (vertical)"
+    convention: "ZYX Tait-Bryan (yaw-pitch-roll)"
+    typical_maneuvers:
+      level_flight: "Stable cruise, minimal control deflection"
+      climbing_turn: "Coordinated turn with positive vertical speed"
+      banking: "Roll attitude for direction change"
+      dive: "Negative pitch for altitude loss"
+      inverted_flight: "180° roll, negative-g sustained"
+    visual_cues:
+      - "Wing dihedral and sweep"
+      - "Fuselage attitude relative to horizon"
+      - "Control surface deflections"
+      - "Vapor trails showing flight path"
+    
+  aircraft_rotorcraft:
+    description: "Helicopters and vertical takeoff craft"
+    reference_axes:
+      x: "Nose forward"
+      y: "Right side"
+      z: "Rotor disk down"
+    convention: "ZYX Tait-Bryan"
+    typical_maneuvers:
+      hover: "Zero velocity, attitude for wind correction"
+      forward_flight: "Nose down pitch, slight roll for drift correction"
+      autorotation: "Steep descent with rotor windmilling"
+      pedal_turn: "Yaw rotation at hover or low speed"
+      flare: "Rapid pitch up to arrest descent"
+    visual_cues:
+      - "Rotor disk tilt"
+      - "Skid or wheel orientation"
+      - "Tail rotor position"
+      - "Main rotor wash patterns"
+      
+  spacecraft:
+    description: "Orbital vehicles and spacecraft"
+    reference_axes:
+      x: "Velocity vector (prograde)"
+      y: "Orbit normal (cross-track)"
+      z: "Nadir (Earth-pointing)"
+    convention: "Multiple (mission-dependent)"
+    typical_maneuvers:
+      attitude_hold: "Three-axis stabilization, momentum wheels"
+      reorientation: "Reaction control thrusters, quaternion targeting"
+      docking_approach: "Precise six-DOF control"
+      reentry_attitude: "Heat shield orientation, specific AoA"
+    visual_cues:
+      - "Solar panel orientation"
+      - "Attitude control thruster plumes"
+      - "Earth limb in background"
+      - "Orbital velocity indicators"
+      
+  drone_racing:
+    description: "FPV racing quadcopters"
+    reference_axes:
+      x: "Forward (camera direction)"
+      y: "Right"
+      z: "Down (thrust vector)"
+    convention: "ZYX Tait-Bryan (aggressive rates)"
+    typical_maneuvers:
+      power_loop: "Full 360° pitch rotation, sustained thrust"
+      split_s: "Half roll inverted, pull negative-g turn"
+      inverted_yaw_spin: "Upside down, high yaw rate"
+      matty_flip: "Backward somersault with yaw"
+    visual_cues:
+      - "Propeller disc orientation"
+      - "Motor glow and blur"
+      - "Frame arms and body angle"
+      - "Motion blur trails"
+      
+  drone_photography:
+    description: "Cinematic and photography drones"
+    reference_axes:
+      x: "Forward"
+      y: "Right"
+      z: "Down"
+    convention: "ZYX Tait-Bryan (smooth rates)"
+    typical_maneuvers:
+      orbit: "Constant radius turn, camera pointing inward"
+      reveal: "Rising and/or pulling back from subject"
+      dolly: "Forward or backward tracking shot"
+      pedestal: "Pure vertical translation"
+    visual_cues:
+      - "Gimbal orientation separate from body"
+      - "Smooth altitude changes"
+      - "Landing gear position"
+      - "Clean horizon alignment"
+      
+  missile_projectile:
+    description: "Guided missiles and projectiles"
+    reference_axes:
+      x: "Velocity vector (forward)"
+      y: "Fin plane 1"
+      z: "Fin plane 2"
+    convention: "Velocity-aligned body frame"
+    typical_maneuvers:
+      ballistic_trajectory: "Parabolic arc, pitch decreasing"
+      terminal_dive: "Steep pitch down, high velocity"
+      course_correction: "Small angle-of-attack adjustments"
+      spiral_descent: "Corkscrew with increasing pitch"
+    visual_cues:
+      - "Fin deflections"
+      - "Exhaust plume direction"
+      - "Shockwave formation"
+      - "Body attitude vs velocity vector"
+      
+  camera_perspective:
+    description: "Virtual camera orientation and movement"
+    reference_axes:
+      x: "Look direction (optical axis)"
+      y: "Right (horizontal sensor edge)"
+      z: "Up (vertical sensor edge)"
+    convention: "Computer graphics standard"
+    typical_maneuvers:
+      pan: "Pure yaw rotation, horizontal sweep"
+      tilt: "Pure pitch rotation, vertical sweep"
+      dutch_angle: "Roll rotation, horizon tilt"
+      tracking_shot: "Combined translation and rotation"
+    visual_cues:
+      - "Horizon line tilt"
+      - "Perspective convergence"
+      - "Field of view boundaries"
+      - "Motion parallax"
+      
+  abstract_geometric:
+    description: "Gimbal mechanisms, nested frames, mathematical visualization"
+    reference_axes:
+      x: "World frame X"
+      y: "World frame Y"
+      z: "World frame Z"
+    convention: "Both Tait-Bryan and Proper Euler"
+    typical_maneuvers:
+      gimbal_rotation: "Sequential frame rotations"
+      nested_frames: "Multiple coordinate systems"
+      axis_demonstration: "Educational visualization of rotation"
+      singularity_approach: "Gimbal lock condition demonstration"
+    visual_cues:
+      - "Colored axis triads"
+      - "Gimbal ring geometry"
+      - "Rotation arc indicators"
+      - "Angle measurement overlays"
+
+rotation_conventions:
+  tait_bryan:
+    description: "Three rotations about different axes (XYZ, XZY, YXZ, YZX, ZXY, ZYX)"
+    characteristics: "Each rotation about different axis, no repeated axes"
+    aerospace_standard: "ZYX (yaw-pitch-roll)"
+    sequences:
+      XYZ:
+        order: ["Roll about X", "Pitch about Y'", "Yaw about Z''"]
+        common_use: "Some robotics applications"
+      XZY:
+        order: ["Roll about X", "Yaw about Z'", "Pitch about Y''"]
+        common_use: "Alternative robotics"
+      YXZ:
+        order: ["Pitch about Y", "Roll about X'", "Yaw about Z''"]
+        common_use: "Some animation software"
+      YZX:
+        order: ["Pitch about Y", "Yaw about Z'", "Roll about X''"]
+        common_use: "Alternative animation"
+      ZXY:
+        order: ["Yaw about Z", "Roll about X'", "Pitch about Y''"]
+        common_use: "Some CAD systems"
+      ZYX:
+        order: ["Yaw about Z", "Pitch about Y'", "Roll about X''"]
+        common_use: "Aerospace standard (heading-elevation-bank)"
+    singularities:
+      condition: "Middle rotation ±90°"
+      description: "Loss of one degree of freedom, gimbal lock"
+      visual: "Two rotation axes align, first and third rotations become equivalent"
+      
+  proper_euler:
+    description: "Two rotations about same axis with one different (XYX, XZX, YXY, YZY, ZXZ, ZYZ)"
+    characteristics: "Repeated axis rotation, symmetric structure"
+    physics_standard: "ZXZ (classic Euler angles)"
+    sequences:
+      ZXZ:
+        order: ["First yaw about Z", "Pitch about X'", "Second yaw about Z''"]
+        common_use: "Classical mechanics, astronomy"
+      ZYZ:
+        order: ["First yaw about Z", "Pitch about Y'", "Second yaw about Z''"]
+        common_use: "Quantum mechanics, molecular dynamics"
+      XYX:
+        order: ["First roll about X", "Pitch about Y'", "Second roll about X''"]
+        common_use: "Some gyroscope systems"
+      XZX:
+        order: ["First roll about X", "Yaw about Z'", "Second roll about X''"]
+        common_use: "Alternative gyroscope"
+      YXY:
+        order: ["First pitch about Y", "Roll about X'", "Second pitch about Y''"]
+        common_use: "Some telescope mounts"
+      YZY:
+        order: ["First pitch about Y", "Yaw about Z'", "Second pitch about Y''"]
+        common_use: "Alternative telescope"
+    singularities:
+      condition: "Middle rotation 0° or 180°"
+      description: "Loss of one degree of freedom, gimbal lock"
+      visual: "First and third rotation axes align, outer gimbals rotate together"
+
+intensity_levels:
+  subtle:
+    range_degrees: "0-15°"
+    visual_cues: "Barely perceptible tilt, slight deviation from level"
+    motion_quality: "Gentle, smooth, imperceptible transition"
+    rotation_rate: "Slow angular velocity, minimal inertial effects"
+    use_cases:
+      - "Fine attitude adjustments"
+      - "Station-keeping corrections"
+      - "Smooth camera movements"
+    visual_language:
+      - "gentle bank"
+      - "slight nose-up attitude"
+      - "minimal roll"
+      - "soft horizon tilt"
+    
+  moderate:
+    range_degrees: "15-45°"
+    visual_cues: "Clear angular deviation, noticeable bank or pitch"
+    motion_quality: "Controlled, deliberate, purposeful rotation"
+    rotation_rate: "Steady angular velocity, comfortable dynamics"
+    use_cases:
+      - "Standard turning flight"
+      - "Controlled climbs and descents"
+      - "Normal photography movements"
+    visual_language:
+      - "banking into turn"
+      - "climbing attitude"
+      - "controlled roll"
+      - "visible pitch change"
+    
+  aggressive:
+    range_degrees: "45-90°"
+    visual_cues: "Steep angles, dramatic orientation change"
+    motion_quality: "Dynamic, forceful, high-energy maneuver"
+    rotation_rate: "High angular velocity, strong inertial effects"
+    use_cases:
+      - "Combat maneuvers"
+      - "Racing drone moves"
+      - "Emergency procedures"
+    visual_language:
+      - "steep bank"
+      - "nose-high climb"
+      - "aggressive roll"
+      - "dramatic pitch"
+    
+  extreme:
+    range_degrees: "90°+"
+    visual_cues: "Inverted, perpendicular, gimbal lock proximity"
+    motion_quality: "Extreme dynamics, singularity approach, unstable configuration"
+    rotation_rate: "Very high angular velocity or sustained extreme angle"
+    use_cases:
+      - "Aerobatic maneuvers"
+      - "Gimbal lock demonstrations"
+      - "Extreme sports footage"
+    visual_language:
+      - "fully inverted"
+      - "knife-edge flight"
+      - "vertical attitude"
+      - "singularity proximity"
+
+orientation_states:
+  static:
+    level_flight:
+      pitch_degrees: 0
+      roll_degrees: 0
+      yaw: "reference heading"
+      description: "Stable, horizon-aligned, neutral attitude"
+      visual_markers: "Wings level with horizon, nose on horizon line"
+      
+    nose_up:
+      pitch_degrees: "positive (5-30° typical)"
+      roll_degrees: 0
+      yaw: "reference heading"
+      description: "Climbing attitude, nose elevated above horizon"
+      visual_markers: "Fuselage angled upward, horizon below nose"
+      
+    nose_down:
+      pitch_degrees: "negative (-5 to -30° typical)"
+      roll_degrees: 0
+      yaw: "reference heading"
+      description: "Descending attitude, nose below horizon"
+      visual_markers: "Fuselage angled downward, horizon above nose"
+      
+    banked_left:
+      pitch_degrees: 0
+      roll_degrees: "negative (-15 to -60° typical)"
+      yaw: "reference heading"
+      description: "Left wing down, right wing up"
+      visual_markers: "Left wingtip lower, horizon tilted right"
+      
+    banked_right:
+      pitch_degrees: 0
+      roll_degrees: "positive (15-60° typical)"
+      yaw: "reference heading"
+      description: "Right wing down, left wing up"
+      visual_markers: "Right wingtip lower, horizon tilted left"
+      
+    inverted:
+      pitch_degrees: 0
+      roll_degrees: 180
+      yaw: "reference heading"
+      description: "Upside down, belly to sky"
+      visual_markers: "Canopy/top facing ground, horizon inverted"
+      
+    knife_edge:
+      pitch_degrees: 0
+      roll_degrees: "±90"
+      yaw: "reference heading"
+      description: "Perpendicular to horizon, wing vertical"
+      visual_markers: "Wing pointing straight up or down, fuselage parallel to horizon"
+      
+  dynamic:
+    climbing_turn:
+      pitch: "positive, 10-20°"
+      roll: "banking 15-45° into turn"
+      yaw: "coordinated with roll"
+      description: "Ascending spiral, energy conversion"
+      motion_vector: "helical upward trajectory"
+      rotation_rates: "Steady pitch increase, coordinated roll and yaw"
+      visual_signature: "Rising spiral smoke trail, increasing altitude"
+      
+    diving_turn:
+      pitch: "negative, -10 to -30°"
+      roll: "banking 15-45° into turn"
+      yaw: "coordinated with roll"
+      description: "Descending spiral, energy gain"
+      motion_vector: "helical downward trajectory"
+      rotation_rates: "Increasing pitch down, coordinated roll and yaw"
+      visual_signature: "Descending spiral, velocity increasing"
+      
+    barrel_roll:
+      pitch: "sinusoidal ±15°"
+      roll: "constant rate 360° over 3-5 seconds"
+      yaw: "coordinated to maintain heading"
+      description: "Helical roll maintaining altitude and heading"
+      motion_vector: "corkscrew around nominal flight path"
+      rotation_rates: "Constant roll rate, oscillating pitch"
+      visual_signature: "Aircraft traces barrel shape in sky"
+      
+    aileron_roll:
+      pitch: "near zero, ±5°"
+      roll: "rapid 360° over 1-2 seconds"
+      yaw: "minimal, adverse yaw effects"
+      description: "Pure roll about longitudinal axis"
+      motion_vector: "rotation about velocity vector"
+      rotation_rates: "High roll rate, minimal pitch/yaw"
+      visual_signature: "Spinning on own axis, altitude loss possible"
+      
+    loop:
+      pitch: "continuous 360° over 5-10 seconds"
+      roll: "maintained 0° or ±180° if inverted"
+      yaw: "minimal"
+      description: "Vertical circle, constant roll orientation"
+      motion_vector: "circular trajectory in vertical plane"
+      rotation_rates: "Constant pitch rate, zero roll/yaw rate"
+      visual_signature: "Traces circle perpendicular to ground"
+      
+    split_s:
+      pitch: "180° rapid reversal"
+      roll: "180° entry transition"
+      yaw: "minimal"
+      description: "Half roll inverted, pull through to reverse"
+      motion_vector: "reversal with significant altitude loss"
+      rotation_rates: "Quick roll followed by high pitch rate"
+      visual_signature: "Rapid reversal, diving exit"
+      
+    immelmann:
+      pitch: "180° pull through vertical"
+      roll: "180° at apex"
+      yaw: "minimal"
+      description: "Half loop with half roll at top"
+      motion_vector: "reversal with altitude gain"
+      rotation_rates: "High pitch rate up, quick roll at top"
+      visual_signature: "Rising reversal, level exit opposite direction"
+      
+    hammerhead:
+      pitch: "90° nose up, stall, -90° pivot"
+      roll: "minimal during pitch transitions"
+      yaw: "180° at apex"
+      description: "Vertical climb to stall, tail-slide, nose fall"
+      motion_vector: "vertical rise, pivot, vertical descent"
+      rotation_rates: "Zero at stall point, rapid yaw and pitch recovery"
+      visual_signature: "Hangs vertically, pivots on vertical axis"
+
+visual_parameters:
+  reference_frame_visibility:
+    world_fixed:
+      axes:
+        x: "North or Forward reference (red)"
+        y: "East or Right reference (green)"
+        z: "Down or Up reference (blue)"
+      rendering: "Thin lines, muted colors, fixed in space relative to ground"
+      transparency: "70-80% to avoid clutter"
+      
+    body_fixed:
+      axes:
+        x: "Forward/Nose direction (bright red)"
+        y: "Right wing/side (bright green)"
+        z: "Down/Belly direction (bright blue)"
+      rendering: "Bold lines, vibrant colors, rigidly attached to object"
+      transparency: "20-30% for clear indication"
+      
+    gimbal_rings:
+      outer_ring:
+        axis: "Yaw axis (vertical or first rotation)"
+        color: "Blue or cyan"
+        rendering: "Large circular ring, rotates first"
+      middle_ring:
+        axis: "Pitch axis (lateral or second rotation)"
+        color: "Red or magenta"
+        rendering: "Medium ring, nested inside outer"
+      inner_ring:
+        axis: "Roll axis (longitudinal or third rotation)"
+        color: "Green or yellow"
+        rendering: "Small ring, holds object, innermost"
+      material: "Metallic chrome, transparent acrylic, or wireframe"
+      
+  angular_indicators:
+    rotation_arrows:
+      style: "Curved arrows following rotation arc, 60-90° of arc"
+      color_coding:
+        yaw: "Blue curved arrow around vertical"
+        pitch: "Red curved arrow around lateral"
+        roll: "Green curved arrow around longitudinal"
+      thickness: "Medium weight, clearly visible"
+      
+    angle_readouts:
+      position: "Near rotation axis, outside gimbal when present"
+      format: "±XXX.X° with sign"
+      font: "Technical sans-serif, high contrast"
+      background: "Semi-transparent panel for readability"
+      
+    attitude_indicator:
+      horizon_line: "Artificial horizon, stable reference"
+      pitch_ladder: "10° increments, extending ±90°"
+      bank_indicator: "Arc at top, tick marks every 10-15°"
+      colors: "Sky blue above, earth brown below horizon"
+      
+  motion_blur:
+    rotation_axis_aligned:
+      direction: "Perpendicular to instantaneous rotation axis"
+      intensity: "Proportional to angular velocity"
+      falloff: "Gaussian or motion blur shader"
+      
+    velocity_streaks:
+      direction: "Along velocity vector, trailing"
+      intensity: "Proportional to linear speed"
+      color: "Desaturated version of object color"
+      
+  singularity_visualization:
+    gimbal_lock_warning:
+      visual: "Two gimbal rings align, loss of degree of freedom"
+      indicators: "Warning color (amber/red), converging axes"
+      
+    axis_alignment:
+      visual: "Outer and inner rotation axes become parallel"
+      representation: "Overlapping arrows, collapsed gimbal geometry"
+
+image_analysis_modes:
+  maintain_orientation:
+    description: "Preserve existing Euler angles from source image"
+    extraction_method: "Visual horizon detection, body axis estimation"
+    output: "Estimated pitch, roll, yaw angles"
+    prompt_integration: "Match source orientation exactly"
+    
+  modify_specific_angle:
+    description: "Change one or more angles while preserving others"
+    parameters:
+      angle_type: ["pitch", "roll", "yaw"]
+      delta_degrees: "Amount to add/subtract"
+      preserve_others: "Keep remaining angles constant"
+    output: "Modified angle triplet"
+    prompt_integration: "From source [pitch, roll, yaw], modify [angle] by [delta]"
+    
+  interpolate_to_target:
+    description: "Transition from source orientation to target orientation"
+    parameters:
+      target_pitch: "Desired final pitch"
+      target_roll: "Desired final roll"
+      target_yaw: "Desired final yaw"
+      interpolation_method: "Linear, slerp, or spline"
+    output: "Intermediate orientations or motion description"
+    prompt_integration: "Transition from source to target over [duration/frames]"
+    
+  mirror_transformation:
+    description: "Reflect orientation across specified axis"
+    parameters:
+      mirror_axis: ["x", "y", "z", "xy_plane", "xz_plane", "yz_plane"]
+    output: "Mirrored angle triplet"
+    prompt_integration: "Mirror source orientation across [axis]"
+    
+  extract_and_describe:
+    description: "Analyze and verbalize current orientation in image"
+    extraction_method: "Multi-cue detection: horizon, shadows, perspective"
+    output: "Euler angle triplet with convention, confidence score"
+    prompt_integration: "Source shows [description] with angles [triplet]"
+
+prompt_synthesis_templates:
+  basic_static:
+    structure: "[Domain object] in [static_orientation] with [intensity] [angle descriptions]"
+    example: "Commercial airliner in nose-up attitude with moderate 20° pitch above horizon, wings level"
+    
+  basic_dynamic:
+    structure: "[Domain object] executing [dynamic_maneuver] showing [rotation descriptions]"
+    example: "Racing drone executing power loop with aggressive 70° pitch rotation and sustained thrust"
+    
+  with_reference_frames:
+    structure: "[Domain object] at [orientation] with [frame_visibility] showing [axes_description]"
+    example: "Spacecraft in reentry attitude with body-fixed axes visible, nose pointing 30° below velocity vector"
+    
+  with_gimbal_visualization:
+    structure: "Gimbal mechanism demonstrating [convention] with [ring descriptions] at [angles]"
+    example: "Three-axis gimbal demonstrating ZXZ Proper Euler with outer yaw ring at 45°, middle pitch ring at 30°, inner yaw at 60°"
+    
+  singularity_approach:
+    structure: "[Domain object] approaching [singularity_type] as [angle] approaches [critical_value]"
+    example: "Aircraft demonstration approaching gimbal lock as pitch increases toward 90°, roll and yaw axes converging"
+    
+  image_modification:
+    structure: "From source image orientation [source_angles], [modification_action] to [target_description]"
+    example: "From source level flight, increase pitch by 25° to climbing attitude while maintaining zero roll"
